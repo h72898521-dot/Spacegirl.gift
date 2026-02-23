@@ -1,0 +1,191 @@
+<!-- Solo debes eliminar el "brillito" del array shapes y ajustar el generador de partículas -->
+<!DOCTYPE html>
+<html lang="es"></html>
+<head>
+    <meta charset="UTF-8">
+    <title>Carta Interactiva - Un Mes</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #232526 0%, #414345 100%);
+            color: #fff;
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+            overflow-x: hidden;
+        }
+        .carta {
+            max-width: 600px;
+            margin: 60px auto 40px auto;
+            background: rgba(30, 30, 40, 0.92);
+            border-radius: 18px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+            padding: 36px 28px 32px 28px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 1.5s;
+        }
+        .carta h1 {
+            font-size: 2.2em;
+            margin-bottom: 0.5em;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+        .carta p {
+            font-size: 1.15em;
+            line-height: 1.7;
+            margin-bottom: 1.1em;
+            text-align: justify;
+        }
+        .firma {
+            text-align: right;
+            font-style: italic;
+            margin-top: 2em;
+            font-size: 1.1em;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(40px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+        #particles {
+            position: fixed;
+            pointer-events: none;
+            top: 0; left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="particles"></canvas>
+    <div class="carta">
+        <h1>Mi amor 🤍</h1>
+        <p>
+            Hoy cumplimos un mes… y aunque el calendario dice que es poco tiempo, mi corazón siente que ha atravesado una vida entera a tu lado 🌙✨. Es extraño cómo la distancia puede medir kilómetros pero nunca la intensidad de lo que sentimos. Porque amar, al final, no es habitar el mismo espacio físico… es encontrarse en la misma frecuencia del alma 🫀📡.
+        </p>
+        <p>
+            A veces pienso en lo improbable que fue coincidir contigo entre millones de historias, rutinas y destinos posibles. Y sin embargo, aquí estamos, sosteniendo un “nosotras” que existe más allá de la pantalla, más allá del tiempo, más allá de cualquier frontera 🌍💫. Me gusta creer que el amor verdadero tiene algo de filosofía: cuestiona, transforma, incomoda y, al mismo tiempo, le da sentido a todo lo demás. Y tú… tú te volviste una de mis preguntas favoritas y también una de mis respuestas más sinceras 📖❤️.
+        </p>
+        <p>
+            Este mes contigo ha sido un aprendizaje silencioso. Aprendí que una llamada puede ser refugio ☎️🏡, que un “buenas noches” puede sentirse como un abrazo 🌌🤗, y que esperar vale la pena cuando al otro lado estás tú ⏳💕. Aprendí que la distancia no es ausencia, sino una forma distinta de presencia… una presencia que se construye con paciencia, confianza y esa fe hermosa de saber que algún día no habrá despedidas digitales, solo manos entrelazadas 🤝✨.
+        </p>
+        <p>
+            Me enamora tu mente, tu manera de sentir, la forma en que existes en mi vida como un pensamiento constante pero dulce 💭💗. Me enamora saber que, aunque no pueda tocarte ahora, puedo habitar tus días con palabras, risas, silencios compartidos y sueños que planeamos como si el futuro fuera una casa que estamos construyendo juntas 🏠🌷.
+        </p>
+        <p>
+            Gracias por elegir quedarte, por elegir intentarlo, por elegirnos. Porque amar a distancia es un acto de valentía… y nosotras somos valientes 🦋🔥.
+        </p>
+        <p class="firma">
+            Feliz primer mes, mi niña hermosa 💌<br>
+            Que este sea solo el prólogo de todo lo que nos falta vivir, sentir y descubrir juntas.<br><br>
+            Te amo en cada ciudad, en cada hora y en cada versión de mí que sonríe cuando piensa en ti 🌹🌙💞
+        </p>
+    </div>
+    <script>
+        // Partículas: solo corazones y estrellas
+        const canvas = document.getElementById('particles');
+        const ctx = canvas.getContext('2d');
+        let W = window.innerWidth, H = window.innerHeight;
+        canvas.width = W;
+        canvas.height = H;
+
+        window.addEventListener('resize', () => {
+            W = window.innerWidth;
+            H = window.innerHeight;
+            canvas.width = W;
+            canvas.height = H;
+        });
+
+        // Solo corazones y estrellas
+        const shapes = [
+            { // Corazón
+                draw: (ctx, x, y, size, rot) => {
+                    ctx.save();
+                    ctx.translate(x, y);
+                    ctx.rotate(rot);
+                    ctx.scale(size, size);
+                    ctx.beginPath();
+                    ctx.moveTo(0, 0.3);
+                    ctx.bezierCurveTo(0, -0.3, -0.5, -0.3, -0.5, 0.1);
+                    ctx.bezierCurveTo(-0.5, 0.5, 0, 0.7, 0, 1);
+                    ctx.bezierCurveTo(0, 0.7, 0.5, 0.5, 0.5, 0.1);
+                    ctx.bezierCurveTo(0.5, -0.3, 0, -0.3, 0, 0.3);
+                    ctx.closePath();
+                    ctx.fillStyle = "#ff6b81";
+                    ctx.shadowColor = "#ffb6c1";
+                    ctx.shadowBlur = 8;
+                    ctx.fill();
+                    ctx.restore();
+                }
+            },
+            { // Estrella
+                draw: (ctx, x, y, size, rot) => {
+                    ctx.save();
+                    ctx.translate(x, y);
+                    ctx.rotate(rot);
+                    ctx.scale(size, size);
+                    ctx.beginPath();
+                    for (let i = 0; i < 5; i++) {
+                        ctx.lineTo(Math.cos((18 + i * 72) * Math.PI / 180),
+                                             -Math.sin((18 + i * 72) * Math.PI / 180));
+                        ctx.lineTo(0.5 * Math.cos((54 + i * 72) * Math.PI / 180),
+                                             -0.5 * Math.sin((54 + i * 72) * Math.PI / 180));
+                    }
+                    ctx.closePath();
+                    ctx.fillStyle = "#ffe066";
+                    ctx.shadowColor = "#fffbe6";
+                    ctx.shadowBlur = 10;
+                    ctx.fill();
+                    ctx.restore();
+                }
+            }
+        ];
+
+        function randomBetween(a, b) {
+            return a + Math.random() * (b - a);
+        }
+
+        // Crear partículas
+        const particles = [];
+        const PARTICLE_COUNT = 48;
+        for (let i = 0; i < PARTICLE_COUNT; i++) {
+            const type = Math.floor(Math.random() * shapes.length); // 0 o 1
+            particles.push({
+                x: randomBetween(0, W),
+                y: randomBetween(-H, 0),
+                size: randomBetween(0.18, 0.38),
+                speed: randomBetween(0.7, 1.7),
+                rot: randomBetween(0, Math.PI * 2),
+                rotSpeed: randomBetween(-0.01, 0.01),
+                type
+            });
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, W, H);
+            for (let p of particles) {
+                shapes[p.type].draw(ctx, p.x, p.y, p.size * 40, p.rot);
+                p.y += p.speed;
+                p.rot += p.rotSpeed;
+                if (p.y > H + 40) {
+                    p.y = randomBetween(-60, -10);
+                    p.x = randomBetween(0, W);
+                    p.size = randomBetween(0.18, 0.38);
+                    p.speed = randomBetween(0.7, 1.7);
+                    p.rot = randomBetween(0, Math.PI * 2);
+                    p.type = Math.floor(Math.random() * shapes.length);
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
+    <audio autoplay loop>
+  <source src="1.mp3" type="audio/mpeg">
+</audio>
+<img src="2.jpg" alt="Imagen de fondo">
+<img src="3.jpg" alt="Imagen de fondo">
+<img src="4.jpg" alt="Imagen de fondo">
+</body><img src="5.jpg" alt="imagen de fondo">
+</html>
